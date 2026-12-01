@@ -56,7 +56,7 @@ public class CardService {
         return (10 - (sum % 10)) % 10;
     }
     @Transactional(readOnly = true)
-    public List<Card> findAll() {
+    public List<Card> findAll()  {
         return cardRepository.findAll();
     }
 
@@ -80,6 +80,17 @@ public class CardService {
         card.setCvv(String.format("%03d", RANDOM.nextInt(1000)));
         card.setStatus(CardStatus.ACTIVE);
         cardRepository.save(card);
+    }
+    @Transactional(readOnly = true)
+    public List<Card> findAllByAccountId(Long accountId) {
+        if (accountId == null) {
+            throw new IllegalArgumentException("Account id is null");
+        }
+        if (!accountRepository.existsById(accountId)) {
+            throw new NotFoundException("Account not found");
+        }
+       return cardRepository.findAllByAccount_Id(accountId);
+
     }
 
 
