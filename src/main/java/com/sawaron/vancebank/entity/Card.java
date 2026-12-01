@@ -1,5 +1,6 @@
 package com.sawaron.vancebank.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.sawaron.vancebank.enums.CardStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -22,6 +23,7 @@ public class Card {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "account_id", nullable = false)
+    @JsonIgnore
     private Account account;
 
     @Column(name = "card_number", nullable = false, unique = true, length = 16)
