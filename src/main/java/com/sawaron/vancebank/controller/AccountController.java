@@ -2,6 +2,7 @@ package com.sawaron.vancebank.controller;
 
 
 import com.sawaron.vancebank.dto.AmountRequest;
+import com.sawaron.vancebank.dto.CreateAccountRequest;
 import com.sawaron.vancebank.dto.TransferRequest;
 import com.sawaron.vancebank.service.AccountService;
 import jakarta.validation.Valid;
@@ -41,6 +42,11 @@ public class AccountController {
     @PostMapping("/{id}/withdraw")
     public void withdraw(@PathVariable Long id, @Valid @RequestBody AmountRequest amountRequest) {
         accountService.withdraw(id, amountRequest.amount());
+    }
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public void createAccount(@Valid @RequestBody CreateAccountRequest createAccountRequest) {
+        accountService.createAccount(createAccountRequest);
     }
 
 
