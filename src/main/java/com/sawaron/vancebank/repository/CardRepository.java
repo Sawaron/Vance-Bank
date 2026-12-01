@@ -11,4 +11,5 @@ public interface CardRepository extends JpaRepository<Card, Long> {
     List<Card> findAllByActiveAndBlocked(boolean active, boolean blocked);
     List<Card> findAllByBlocked(boolean blocked);
     List<Card> findAllByAccount_Id(long accountId);
+
 }
