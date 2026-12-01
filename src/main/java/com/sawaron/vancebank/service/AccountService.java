@@ -1,21 +1,28 @@
 package com.sawaron.vancebank.service;
 
+
+import com.sawaron.vancebank.dto.CreateAccountRequest;
 import com.sawaron.vancebank.entity.Account;
+import com.sawaron.vancebank.entity.User;
 import com.sawaron.vancebank.exception.NotEnoughException;
 import com.sawaron.vancebank.exception.NotFoundException;
 import com.sawaron.vancebank.repository.AccountRepository;
+import com.sawaron.vancebank.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 
 
 import java.math.BigDecimal;
 
 @Service
 public class AccountService {
-    private AccountRepository accountRepository;
+    private final AccountRepository accountRepository;
+    private final UserRepository userRepository;
 
-    public AccountService(AccountRepository accountRepository) {
+    public AccountService(AccountRepository accountRepository, UserRepository userRepository) {
         this.accountRepository = accountRepository;
+        this.userRepository = userRepository;
     }
 
     @Transactional
@@ -75,5 +82,20 @@ public class AccountService {
 
         return ac.getBalance();
     }
+    @Transactional
+    public void createAccount(CreateAccountRequest createAccountRequest) {
+        if (createAccountRequest == null || createAccountRequest.userId() == null) {
+            throw new IllegalArgumentException("UserId is required");
+        }
+
+        User user = userRepository.findById(createAccountRequest.userId())
+                .orElseThrow(() -> new NotFoundException("User not found"));
+
+        Account account = new Account();
+        account.setUser(user);
+        account.setBalance(BigDecimal.ZERO);
+        accountRepository.save(account);
+    }
+
 
 }
