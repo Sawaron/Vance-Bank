@@ -8,12 +8,8 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 
-
-
 @RestControllerAdvice
-public class GlobalHandlerException  {
-
-
+public class GlobalHandlerException {
 
     @ExceptionHandler({NotEnoughException.class})
     @ResponseStatus(HttpStatus.UNPROCESSABLE_ENTITY)
@@ -32,11 +28,12 @@ public class GlobalHandlerException  {
     public String illegalArgumentException(IllegalArgumentException e) {
         return e.getMessage();
     }
+
     @ExceptionHandler({MethodArgumentNotValidException.class})
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public String methodArgumentNotValidException(MethodArgumentNotValidException e) {
         FieldError fieldError = e.getBindingResult().getFieldError();
-        return fieldError.getField()+" "+fieldError.getDefaultMessage();
+        return fieldError.getField() + " " + fieldError.getDefaultMessage();
     }
 
 }
