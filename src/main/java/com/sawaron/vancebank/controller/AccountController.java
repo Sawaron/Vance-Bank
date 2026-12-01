@@ -5,7 +5,6 @@ import com.sawaron.vancebank.dto.AmountRequest;
 import com.sawaron.vancebank.dto.TransferRequest;
 import com.sawaron.vancebank.service.AccountService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
