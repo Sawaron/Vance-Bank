@@ -4,6 +4,8 @@ import com.sawaron.vancebank.entity.Account;
 import com.sawaron.vancebank.exception.NotEnoughException;
 import com.sawaron.vancebank.exception.NotFoundException;
 import com.sawaron.vancebank.repository.AccountRepository;
+import com.sawaron.vancebank.repository.UserRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.InOrder;
@@ -17,11 +19,19 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 
 public class AccountServiceTest {
+    private AccountRepository accountRepository;
+    private UserRepository userRepository;
+    private AccountService accountService;
 
+    @BeforeEach
+    void setUp() {
+        accountRepository = Mockito.mock(AccountRepository.class);
+        userRepository = Mockito.mock(UserRepository.class);
+        accountService = new AccountService(accountRepository, userRepository);
+    }
     @DisplayName("Перевод самому себе")
     @Test
     void transfer_throwsWhenSameAccount() {
-        AccountService accountService = new AccountService(Mockito.mock(AccountRepository.class));
 
         assertThrows(IllegalArgumentException.class, () -> {
             accountService.transfer(5L, 5L, new BigDecimal("100"));
@@ -31,7 +41,6 @@ public class AccountServiceTest {
     @DisplayName("Перевод отрицательной суммы")
     @Test
     void transfer_throwsWhenAmountNotPositive() {
-        AccountService accountService = new AccountService(Mockito.mock(AccountRepository.class));
 
         assertThrows(IllegalArgumentException.class, () -> {
             accountService.transfer(5L, 9L, new BigDecimal("-100"));
@@ -41,8 +50,6 @@ public class AccountServiceTest {
     @DisplayName("Перевод от большего id")
     @Test
     void transfer_whenSenderHasLargerId() {
-        AccountRepository accountRepository = Mockito.mock(AccountRepository.class);
-        AccountService accountService = new AccountService(accountRepository);
         BigDecimal amount1 = new BigDecimal("1000.00");
         BigDecimal amount2 = new BigDecimal("500.00");
 
@@ -70,8 +77,6 @@ public class AccountServiceTest {
     @DisplayName("Перевод от меньшего id")
     @Test
     void transfer_whenSenderHasSmallerId(){
-        AccountRepository accountRepository = Mockito.mock(AccountRepository.class);
-        AccountService accountService = new AccountService(accountRepository);
         BigDecimal amount1 = new BigDecimal("1000.00");
         BigDecimal amount2 = new BigDecimal("500.00");
 
@@ -98,8 +103,6 @@ public class AccountServiceTest {
     @DisplayName("Проверка deadlock")
     @Test
     void transfer_locksAccountsInAscendingIdOrder(){
-        AccountRepository accountRepository = Mockito.mock(AccountRepository.class);
-        AccountService accountService = new AccountService(accountRepository);
         InOrder inOrder = Mockito.inOrder(accountRepository);
 
         BigDecimal amount1 = new BigDecimal("1000.00");
@@ -129,7 +132,6 @@ public class AccountServiceTest {
     @DisplayName("Проверка на пополнение отрицательной суммы")
     @Test
     void deposit_throwsWhenAmountNotPositive() {
-        AccountService accountService = new AccountService(Mockito.mock(AccountRepository.class));
 
 
         assertThrows(IllegalArgumentException.class, () -> {
@@ -140,8 +142,6 @@ public class AccountServiceTest {
     @DisplayName("Пополнение на не существующий аккаунт")
     @Test
     void deposit_throwsWhenAccountNotFound() {
-        AccountRepository accountRepository = Mockito.mock(AccountRepository.class);
-        AccountService accountService = new AccountService(accountRepository);
 
 
         when(accountRepository.findByIdForUpdate(5L)).thenReturn(Optional.empty());
@@ -154,8 +154,6 @@ public class AccountServiceTest {
     @DisplayName("Удачное пополнение")
     @Test
     void deposit_Successful(){
-        AccountRepository accountRepository = Mockito.mock(AccountRepository.class);
-        AccountService accountService = new AccountService(accountRepository);
         Account account = new Account();
         account.setId(5L);
         account.setBalance(new BigDecimal("100.00"));
@@ -170,8 +168,6 @@ public class AccountServiceTest {
     @DisplayName("Выбрасывания исключение при нехватке денег")
     @Test
     void withdraw_throwsWhenDontEnoughMoney() {
-        AccountRepository accountRepository = Mockito.mock(AccountRepository.class);
-        AccountService accountService = new AccountService(accountRepository);
 
         Account account = new Account();
         account.setBalance(new BigDecimal("100.00"));
@@ -187,8 +183,6 @@ public class AccountServiceTest {
     @DisplayName("Удачное снятие денег")
     @Test
     void withdraw_Successful() {
-        AccountRepository accountRepository = Mockito.mock(AccountRepository.class);
-        AccountService accountService = new AccountService(accountRepository);
 
         BigDecimal excepted = new BigDecimal("200.00");
         Account account = new Account();
@@ -203,8 +197,6 @@ public class AccountServiceTest {
     @DisplayName("Снятие всего")
     @Test
     void withdraw_Full(){
-        AccountRepository accountRepository = Mockito.mock(AccountRepository.class);
-        AccountService accountService = new AccountService(accountRepository);
         Account account = new Account();
         account.setBalance(new BigDecimal("200.00"));
         account.setId(5L);
@@ -218,8 +210,6 @@ public class AccountServiceTest {
     @DisplayName("Вывод баланса")
     @Test
     void getBalance_Successful(){
-        AccountRepository accountRepository = Mockito.mock(AccountRepository.class);
-        AccountService accountService = new AccountService(accountRepository);
         Account account = new Account();
         account.setId(5L);
         account.setBalance(new BigDecimal("200.00"));
@@ -232,8 +222,6 @@ public class AccountServiceTest {
     @DisplayName("Счет не найден")
     @Test
     void getBalance_NotFound(){
-        AccountRepository accountRepository = Mockito.mock(AccountRepository.class);
-        AccountService accountService = new AccountService(accountRepository);
 
 
         when(accountRepository.findById(5L)).thenReturn(Optional.empty());
