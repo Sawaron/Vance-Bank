@@ -37,6 +37,10 @@ public class MoneyBoxService {
         if (!moneybox.getAccount().getId().equals(accountId)) {
             throw new NotFoundException("This is not your Account");
         }
+        BigDecimal newBalance = moneybox.getBalance().add(amount);
+        if (newBalance.compareTo(moneybox.getGoal()) > 0) {
+            throw new IllegalArgumentException("Deposit exceeds moneybox goal");
+        }
         accountService.withdraw(accountId, amount);
         moneybox.setBalance(moneybox.getBalance().add(amount));
         moneyBoxRepository.save(moneybox);
