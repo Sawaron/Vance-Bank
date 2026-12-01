@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VANCE BANK // アラサカ TERMINAL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+          --bg-void: #09090B;
+          --bg-surface: #121216;
+          --bg-elevated: #18181E;
+          --text-primary: #F0F0F5;
+          --text-secondary: #71717A;
+          --accent-crimson: #E60012;
+          --accent-glow: 0 0 18px rgba(230, 0, 18, 0.38);
+          --border-hairline: 1px solid rgba(240, 240, 245, 0.12);
+          --border-active: 1px solid rgba(230, 0, 18, 0.78);
+          --font-display: 'Chakra Petch', sans-serif;
+          --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+          border-radius: 0;
+        }
+
+        html {
+          scroll-behavior: smooth;
+        }
+
+        body {
+          background-color: var(--bg-void);
+          background-image:
+            linear-gradient(to right, rgba(240, 240, 245, 0.03) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(240, 240, 245, 0.03) 1px, transparent 1px);
+          background-size: 40px 40px;
+          color: var(--text-primary);
+          font-family: var(--font-mono);
+          line-height: 1.5;
+          min-height: 100vh;
+          position: relative;
+          overflow-x: hidden;
+        }
+
+        body::before {
+          content: "";
+          position: fixed;
+          inset: 0;
+          background: repeating-linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0) 0px,
+            rgba(255, 255, 255, 0) 2px,
+            rgba(0, 0, 0, 0.22) 3px,
+            rgba(0, 0, 0, 0.22) 4px
+          );
+          pointer-events: none;
+          z-index: 50;
+        }
+
+        .wrap {
+          max-width: 1280px;
+          margin: 0 auto;
+          padding: 0 24px;
+        }
+
+        .jp-tag {
+          font-size: 11px;
+          letter-spacing: 0.16em;
+          color: var(--accent-crimson);
+          text-transform: uppercase;
+          display: block;
+          margin-bottom: 6px;
+        }
+
+        .cut-panel {
+          background: var(--bg-surface);
+          border: var(--border-hairline);
+          clip-path: polygon(
+            0 0,
+            calc(100% - 20px) 0,
+            100% 20px,
+            100% 100%,
+            20px 100%,
+            0 calc(100% - 20px)
+          );
+          transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cut-panel:hover {
+          border-color: rgba(230, 0, 18, 0.45);
+        }
+
+        .btn {
+          font-family: var(--font-display);
+          font-weight: 700;
+          font-size: 12px;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          padding: 12px 20px;
+          border: var(--border-hairline);
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          clip-path: polygon(
+            10px 0,
+            100% 0,
+            100% calc(100% - 10px),
+            calc(100% - 10px) 100%,
+            0 100%,
+            0 10px
+          );
+          transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary {
+          background: var(--accent-crimson);
+          border-color: var(--accent-crimson);
+          color: var(--text-primary);
+          box-shadow: var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+          background: #ff1224;
+          box-shadow: 0 0 24px rgba(230, 0, 18, 0.58);
+        }
+
+        .btn-secondary {
+          background: var(--bg-elevated);
+          border-color: rgba(240, 240, 245, 0.22);
+          color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+          border-color: var(--accent-crimson);
+          color: var(--accent-crimson);
+        }
+
+        /* Header */
+        header.terminal-header {
+          border-bottom: var(--border-hairline);
+          background: rgba(9, 9, 11, 0.92);
+          backdrop-filter: blur(6px);
+          position: sticky;
+          top: 0;
+          z-index: 40;
+        }
+
+        .header-inner {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          min-height: 74px;
+          flex-wrap: wrap;
+        }
+
+        .logo {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .logo-mark {
+          width: 32px;
+          height: 32px;
+          background: var(--accent-crimson);
+          clip-path: polygon(50% 0%, 100% 100%, 74% 100%, 50% 46%, 26% 100%, 0% 100%);
+          box-shadow: var(--accent-glow);
+        }
+
+        .logo-text {
+          font-family: var(--font-display);
+          font-weight: 700;
+          font-size: 19px;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+        }
+
+        .logo-sub {
+          font-size: 10px;
+          color: var(--text-secondary);
+          letter-spacing: 0.12em;
+        }
+
+        .telemetry-group {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          font-size: 11px;
+          letter-spacing: 0.1em;
+        }
+
+        .sys-status {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 6px 10px;
+          border: var(--border-hairline);
+          background: var(--bg-surface);
+        }
+
+        .status-led {
+          width: 7px;
+          height: 7px;
+          background: var(--accent-crimson);
+          box-shadow: var(--accent-glow);
+        }
+
+        .nc-clock {
+          color: var(--text-secondary);
+          font-variant-numeric: tabular-nums;
+        }
+
+        .nc-clock strong {
+          color: var(--text-primary);
+          font-weight: 500;
+        }
+
+        /* Hero */
+        .hero {
+          padding: 38px 0 28px;
+          border-bottom: var(--border-hairline);
+        }
+
+        .hero-top {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          gap: 24px;
+          flex-wrap: wrap;
+          margin-bottom: 24px;
+        }
+
+        .glitch-title {
+          font-family: var(--font-display);
+          font-weight: 700;
+          font-size: clamp(32px, 4.6vw, 56px);
+          line-height: 1;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+          position: relative;
+          display: inline-block;
+          cursor: default;
+        }
+
+        .glitch-title::before,
+        .glitch-title::after {
+          content: attr(data-text);
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          opacity: 0;
+          pointer-events: none;
+        }
+
+        .glitch-title:hover::before {
+          color: var(--accent-crimson);
+          opacity: 0.85;
+          transform: translate(-3px, -2px);
+          clip-path: polygon(0 15%, 100% 15%, 100% 45%, 0 45%);
+          transition: transform 0.12s steps(2), opacity 0.12s;
+        }
+
+        .glitch-title:hover::after {
+          color: var(--text-primary);
+          opacity: 0.7;
+          transform: translate(3px, 2px);
+          clip-path: polygon(0 60%, 100% 60%, 100% 88%, 0 88%);
+          transition: transform 0.12s steps(2), opacity 0.12s;
+        }
+
+        .hero-sub {
+          color: var(--text-secondary);
+          font-size: 13px;
+          max-width: 540px;
+          margin-top: 8px;
+        }
+
+        .context-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+        }
+
+        .ctx-box {
+          padding: 16px 20px;
+          background: var(--bg-surface);
+          border: var(--border-hairline);
+          border-left: 2px solid var(--accent-crimson);
+        }
+
+        .ctx-label {
+          font-size: 10px;
+          letter-spacing: 0.14em;
+          color: var(--text-secondary);
+          text-transform: uppercase;
+        }
+
+        .ctx-val {
+          font-family: var(--font-display);
+          font-size: 18px;
+          font-weight: 700;
+          margin-top: 4px;
+          letter-spacing: 0.04em;
+        }
+
+        .ctx-val.balance {
+          color: var(--text-primary);
+          font-family: var(--font-mono);
+        }
+
+        /* Tabs */
+        .tabs-bar {
+          display: flex;
+          gap: 10px;
+          flex-wrap: wrap;
+          padding: 22px 0;
+          border-bottom: var(--border-hairline);
+        }
+
+        .tab-btn {
+          font-family: var(--font-display);
+          font-weight: 700;
+          font-size: 12px;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          padding: 11px 18px;
+          background: var(--bg-surface);
+          border: var(--border-hairline);
+          color: var(--text-secondary);
+          cursor: pointer;
+          clip-path: polygon(
+            8px 0,
+            100% 0,
+            100% calc(100% - 8px),
+            calc(100% - 8px) 100%,
+            0 100%,
+            0 8px
+          );
+          transition: 0.2s;
+        }
+
+        .tab-btn:hover {
+          color: var(--text-primary);
+          border-color: rgba(230, 0, 18, 0.5);
+        }
+
+        .tab-btn.active {
+          background: var(--accent-crimson);
+          border-color: var(--accent-crimson);
+          color: var(--text-primary);
+          box-shadow: var(--accent-glow);
+        }
+
+        /* Workspace */
+        .workspace {
+          padding: 28px 0 40px;
+        }
+
+        .section-panel {
+          display: none;
+        }
+
+        .section-panel.active {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+          gap: 20px;
+          align-items: start;
+        }
+
+        .card-panel {
+          padding: 24px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+
+        .panel-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding-bottom: 10px;
+          border-bottom: var(--border-hairline);
+        }
+
+        .panel-title {
+          font-family: var(--font-display);
+          font-size: 17px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+        }
+
+        .panel-id {
+          font-size: 11px;
+          color: var(--accent-crimson);
+          letter-spacing: 0.12em;
+        }
+
+        .row-2 {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+
+        .field {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+
+        .field label {
+          font-size: 11px;
+          color: var(--text-secondary);
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+        }
+
+        .field input {
+          background: var(--bg-void);
+          border: var(--border-hairline);
+          color: var(--text-primary);
+          font-family: var(--font-mono);
+          font-size: 13px;
+          padding: 10px 12px;
+          outline: none;
+          transition: border-color 0.2s;
+        }
+
+        .field input:focus {
+          border-color: var(--accent-crimson);
+        }
+
+        .stack {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .user-row {
+          background: var(--bg-void);
+          border: var(--border-hairline);
+          padding: 12px 14px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 12px;
+          cursor: pointer;
+          transition: border-color 0.2s;
+        }
+
+        .user-row:hover,
+        .user-row.selected {
+          border-color: var(--accent-crimson);
+          box-shadow: inset 3px 0 0 var(--accent-crimson);
+        }
+
+        .user-meta-sub {
+          font-size: 11px;
+          color: var(--text-secondary);
+          margin-top: 2px;
+        }
+
+        .badge-id {
+          font-size: 11px;
+          padding: 3px 8px;
+          border: var(--border-hairline);
+          color: var(--accent-crimson);
+        }
+
+        /* Virtual Cards */
+        .cards-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+          gap: 16px;
+        }
+
+        .ark-card {
+          background: var(--bg-void);
+          border: var(--border-hairline);
+          padding: 20px;
+          min-height: 170px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          position: relative;
+          clip-path: polygon(
+            0 0,
+            calc(100% - 16px) 0,
+            100% 16px,
+            100% 100%,
+            16px 100%,
+            0 calc(100% - 16px)
+          );
+        }
+
+        .ark-card:hover {
+          border-color: var(--accent-crimson);
+        }
+
+        .ark-card-top {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          font-size: 10px;
+          letter-spacing: 0.14em;
+          color: var(--text-secondary);
+        }
+
+        .ark-card-top span:last-child {
+          color: var(--accent-crimson);
+          font-weight: 700;
+        }
+
+        .ark-card-num {
+          font-size: 17px;
+          font-weight: 700;
+          letter-spacing: 0.18em;
+          margin: 16px 0 12px;
+          color: var(--text-primary);
+        }
+
+        .ark-card-foot {
+          display: flex;
+          justify-content: space-between;
+          font-size: 11px;
+          color: var(--text-secondary);
+        }
+
+        .ark-card-foot strong {
+          display: block;
+          color: var(--text-primary);
+          font-weight: 500;
+          margin-top: 2px;
+        }
+
+        /* MoneyBox */
+        .box-item {
+          background: var(--bg-void);
+          border: var(--border-hairline);
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+
+        .progress-bar {
+          height: 6px;
+          background: var(--bg-elevated);
+          width: 100%;
+        }
+
+        .progress-fill {
+          height: 100%;
+          background: var(--accent-crimson);
+          box-shadow: var(--accent-glow);
+          transition: width 0.3s ease;
+        }
+
+        /* Decryption Vault */
+        .vault-section {
+          padding: 32px 0 40px;
+          border-top: var(--border-hairline);
+        }
+
+        .vault-card {
+          padding: 28px;
+        }
+
+        .decrypt-line {
+          margin-top: 14px;
+          font-size: 12px;
+          color: var(--accent-crimson);
+          letter-spacing: 0.12em;
+          min-height: 18px;
+        }
+
+        .dossier-box {
+          display: none;
+          margin-top: 16px;
+          padding: 18px;
+          background: var(--bg-void);
+          border: var(--border-active);
+          font-size: 12px;
+          color: var(--text-primary);
+        }
+
+        .dossier-box.open {
+          display: block;
+        }
+
+        /* Console & Footer */
+        .console-panel {
+          padding: 18px 22px;
+          margin-bottom: 28px;
+        }
+
+        .console-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          font-size: 11px;
+          letter-spacing: 0.12em;
+          color: var(--text-secondary);
+          padding-bottom: 10px;
+          margin-bottom: 10px;
+          border-bottom: var(--border-hairline);
+        }
+
+        .console-log {
+          max-height: 170px;
+          overflow-y: auto;
+          font-size: 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 5px;
+        }
+
+        .log-ok { color: var(--text-primary); }
+        .log-err { color: var(--accent-crimson); }
+
+        footer {
+          border-top: var(--border-hairline);
+          padding: 24px 0 32px;
+          font-size: 11px;
+          color: var(--text-secondary);
+        }
+
+        .ticker-wrap {
+          overflow: hidden;
+          white-space: nowrap;
+          border-bottom: var(--border-hairline);
+          padding-bottom: 10px;
+          margin-bottom: 18px;
+        }
+
+        .ticker-track {
+          display: inline-block;
+          padding-left: 100%;
+          animation: ticker 28s linear infinite;
+          letter-spacing: 0.14em;
+        }
+
+        .ticker-track span {
+          color: var(--accent-crimson);
+          margin: 0 14px;
+        }
+
+        @keyframes ticker {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-100%); }
+        }
+
+        .footer-row {
+          display: flex;
+          justify-content: space-between;
+          gap: 20px;
+          flex-wrap: wrap;
+        }
+
+        @media (max-width: 900px) {
+          .context-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+    </style>
+</head>
+<body>
+<header class="terminal-header">
+    <div class="wrap header-inner">
+        <div class="logo">
+            <span class="logo-mark" aria-hidden="true"></span>
+            <div>
+                <div class="logo-text">VANCE // ARASAKA</div>
+                <div class="logo-sub">アラサカ // FINANCIAL CORE</div>
+            </div>
+        </div>
+
+        <div class="telemetry-group">
+            <div class="sys-status">
+                <span class="status-led"></span>
+                <span>SYS.ONLINE // PING: 12ms</span>
+            </div>
+            <div class="nc-clock">NC.TIME <strong id="nc-clock">--:--:--</strong></div>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="wrap">
+        <div class="hero-top">
+            <div>
+                <span class="jp-tag">アラサカ // セクター 04 — 金融ノード</span>
+                <h1 class="glitch-title" data-text="VANCE BANK CORE">VANCE BANK CORE</h1>
+                <p class="hero-sub">
+                    Управление клиентами, счетами, переводами, виртуальными картами (Luhn) и целевыми копилками.
+                </p>
+            </div>
+        </div>
+
+        <div class="context-grid">
+            <div class="ctx-box">
+                <div class="ctx-label">Активный клиент</div>
+                <div class="ctx-val" id="ctx-user">Не выбран</div>
+            </div>
+            <div class="ctx-box">
+                <div class="ctx-label">Активный счёт</div>
+                <div class="ctx-val" id="ctx-account">Счёт #1</div>
+            </div>
+            <div class="ctx-box">
+                <div class="ctx-label">Текущий баланс</div>
+                <div class="ctx-val balance" id="ctx-balance">—</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="wrap">
+    <div class="tabs-bar">
+        <button class="tab-btn active" data-panel="panel-users">01 // Клиенты</button>
+        <button class="tab-btn" data-panel="panel-accounts">02 // Счета и переводы</button>
+        <button class="tab-btn" data-panel="panel-cards">03 // Карты</button>
+        <button class="tab-btn" data-panel="panel-boxes">04 // Копилки</button>
+    </div>
+
+    <main class="workspace">
+        <!-- 01. КЛИЕНТЫ -->
+        <div id="panel-users" class="section-panel active">
+            <div class="cut-panel card-panel">
+                <div class="panel-head">
+                    <span class="panel-title">Регистрация клиента</span>
+                    <span class="panel-id">ID: USR-01</span>
+                </div>
+                <div class="row-2">
+                    <div class="field">
+                        <label for="u-first">Имя</label>
+                        <input id="u-first" value="Sawaron" />
+                    </div>
+                    <div class="field">
+                        <label for="u-last">Фамилия</label>
+                        <input id="u-last" value="Vance" />
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="u-email">Email</label>
+                    <input id="u-email" value="sawaron@vancebank.io" />
+                </div>
+                <div class="field">
+                    <label for="u-pass">Пароль</label>
+                    <input id="u-pass" type="password" value="SecretPass123" />
+                </div>
+                <button class="btn btn-primary" id="btn-user-create">Создать клиента</button>
+            </div>
+
+            <div class="cut-panel card-panel">
+                <div class="panel-head">
+                    <span class="panel-title">Реестр клиентов</span>
+                    <button class="btn btn-secondary" style="padding: 6px 12px;" id="btn-user-refresh">Обновить</button>
+                </div>
+                <div id="users-container" class="stack"></div>
+            </div>
+        </div>
+
+        <!-- 02. СЧЕТА И ПЕРЕВОДЫ -->
+        <div id="panel-accounts" class="section-panel">
+            <div class="cut-panel card-panel">
+                <div class="panel-head">
+                    <span class="panel-title">Счёт клиента</span>
+                    <span class="panel-id">ID: ACC-104</span>
+                </div>
+                <div class="field">
+                    <label for="acc-user-id">ID клиента</label>
+                    <input id="acc-user-id" type="number" min="1" value="1" />
+                </div>
+                <button class="btn btn-primary" id="btn-acc-create">Открыть счёт</button>
+
+                <div class="field" style="margin-top: 6px;">
+                    <label for="acc-active-id">Активный счёт (ID)</label>
+                    <input id="acc-active-id" type="number" min="1" value="1" />
+                </div>
+                <button class="btn btn-secondary" id="btn-acc-select">Выбрать и обновить баланс</button>
+            </div>
+
+            <div class="cut-panel card-panel">
+                <div class="panel-head">
+                    <span class="panel-title">Пополнение и снятие</span>
+                    <span class="panel-id">ID: TXN-208</span>
+                </div>
+                <div class="field">
+                    <label for="op-amount">Сумма операции</label>
+                    <input id="op-amount" type="number" min="1" step="0.01" value="500" />
+                </div>
+                <div class="row-2">
+                    <button class="btn btn-primary" id="btn-deposit">Пополнить</button>
+                    <button class="btn btn-secondary" id="btn-withdraw">Снять</button>
+                </div>
+            </div>
+
+            <div class="cut-panel card-panel">
+                <div class="panel-head">
+                    <span class="panel-title">Перевод между счетами</span>
+                    <span class="panel-id">ID: P2P-312</span>
+                </div>
+                <div class="row-2">
+                    <div class="field">
+                        <label for="tr-from">Счёт отправителя (ID)</label>
+                        <input id="tr-from" type="number" min="1" value="1" />
+                    </div>
+                    <div class="field">
+                        <label for="tr-to">Счёт получателя (ID)</label>
+                        <input id="tr-to" type="number" min="1" value="2" />
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="tr-amount">Сумма перевода</label>
+                    <input id="tr-amount" type="number" min="1" step="0.01" value="250" />
+                </div>
+                <button class="btn btn-primary" id="btn-transfer">Выполнить перевод</button>
+            </div>
+        </div>
+
+        <!-- 03. КАРТЫ -->
+        <div id="panel-cards" class="section-panel">
+            <div class="cut-panel card-panel">
+                <div class="panel-head">
+                    <span class="panel-title">Выпуск карты</span>
+                    <span class="panel-id">ID: CRD-892</span>
+                </div>
+                <div class="field">
+                    <label for="card-acc-id">ID счёта</label>
+                    <input id="card-acc-id" type="number" min="1" value="1" />
+                </div>
+                <button class="btn btn-primary" id="btn-card-issue">Выпустить карту</button>
+                <button class="btn btn-secondary" id="btn-card-refresh">Загрузить все карты</button>
+            </div>
+
+            <div class="cut-panel card-panel" style="grid-column: span 2;">
+                <div class="panel-head">
+                    <span class="panel-title">Активные карты</span>
+                    <span class="panel-id" id="cards-count">0 карт</span>
+                </div>
+                <div id="cards-grid" class="cards-grid"></div>
+            </div>
+        </div>
+
+        <!-- 04. КОПИЛКИ -->
+        <div id="panel-boxes" class="section-panel">
+            <div class="cut-panel card-panel">
+                <div class="panel-head">
+                    <span class="panel-title">Новая копилка</span>
+                    <span class="panel-id">ID: MBX-417</span>
+                </div>
+                <div class="field">
+                    <label for="mb-acc-id">ID счёта</label>
+                    <input id="mb-acc-id" type="number" min="1" value="1" />
+                </div>
+                <div class="field">
+                    <label for="mb-name">Название</label>
+                    <input id="mb-name" value="Резервный фонд" />
+                </div>
+                <div class="field">
+                    <label for="mb-desc">Описание</label>
+                    <input id="mb-desc" value="Накопления сектора" />
+                </div>
+                <div class="field">
+                    <label for="mb-goal">Цель</label>
+                    <input id="mb-goal" type="number" min="1" step="0.01" value="2000" />
+                </div>
+                <button class="btn btn-primary" id="btn-mb-create">Создать копилку</button>
+            </div>
+
+            <div class="cut-panel card-panel">
+                <div class="panel-head">
+                    <span class="panel-title">Операции с копилкой</span>
+                    <span class="panel-id">ID: MBX-905</span>
+                </div>
+                <div class="row-2">
+                    <div class="field">
+                        <label for="mb-op-acc">ID счёта</label>
+                        <input id="mb-op-acc" type="number" min="1" value="1" />
+                    </div>
+                    <div class="field">
+                        <label for="mb-op-id">ID копилки</label>
+                        <input id="mb-op-id" type="number" min="1" value="1" />
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="mb-op-amount">Сумма</label>
+                    <input id="mb-op-amount" type="number" min="1" step="0.01" value="400" />
+                </div>
+                <div class="row-2">
+                    <button class="btn btn-primary" id="btn-mb-deposit">Пополнить</button>
+                    <button class="btn btn-secondary" id="btn-mb-return">Вернуть на счёт</button>
+                </div>
+                <div id="boxes-visual" class="stack" style="margin-top: 6px;"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ДОСТУП К БАЗЕ ДАННЫХ -->
+    <section class="vault-section">
+        <div class="cut-panel vault-card">
+            <div class="panel-head">
+                <span class="panel-title">Доступ к базе данных // データベース</span>
+                <span class="panel-id">CLEARANCE: LVL-5</span>
+            </div>
+            <div class="row-2" style="margin-top: 12px;">
+                <input
+                        id="access-code"
+                        placeholder="КОД ДОПУСКА (НАПРИМЕР: ARK-04)"
+                        style="background: var(--bg-void); border: var(--border-hairline); color: var(--text-primary); padding: 10px 12px; font-family: var(--font-mono);"
+                />
+                <button type="button" class="btn btn-primary" id="request-access-btn">ЗАПРОСИТЬ ДОПУСК</button>
+            </div>
+            <div id="decrypt-status" class="decrypt-line"></div>
+            <div id="classified-dossier" class="dossier-box">
+                СЕКТОР 04 // СВОДКА: Все транзакционные узлы PostgreSQL и Liquibase синхронизированы. Контроль лимита копилки и генерация номеров карт по алгоритму Луна активны.
+            </div>
+        </div>
+    </section>
+
+    <!-- ЛОГ ОПЕРАЦИЙ -->
+    <div class="cut-panel console-panel">
+        <div class="console-head">
+            <span>TELEMETRY // ЖУРНАЛ ОПЕРАЦИЙ</span>
+            <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 10px;" id="btn-clear-feed">Очистить</button>
+        </div>
+        <div id="feed-list" class="console-log">
+            <div class="log-ok">Терминал инициализирован.</div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="wrap">
+        <div class="ticker-wrap">
+            <div class="ticker-track">
+                VANCE BANK // ARASAKA CORP <span>///</span> NODE NC-04: ONLINE <span>///</span> LUHN ENGINE: READY <span>///</span> POSTGRESQL + LIQUIBASE: SYNCED <span>///</span> アラサカ株式会社 <span>///</span>
+            </div>
+        </div>
+        <div class="footer-row">
+            <div>© 2077 VANCE BANK // ARASAKA DIVISION</div>
+            <div>КОНФИДЕНЦИАЛЬНО: Внутренний учебный финансовый терминал.</div>
+        </div>
+    </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
